@@ -1,0 +1,16 @@
+{
+  "name": "motion-library",
+  "version": "1.0.0",
+  "description": "Build your own bank of motion graphic templates for 16:9 and 9:16 video, in your style, round by round with your AI agent.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node bin/serve.mjs --open",
+    "status": "node bin/status.mjs",
+    "check": "node bin/check.mjs",
+    "templates": "node bin/templates.mjs",
+    "test": "node bin/check.mjs"
+  }
+}

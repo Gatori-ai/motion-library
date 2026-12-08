@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Living backgrounds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Instrument+Serif&amp;family=JetBrains+Mono:wght@600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101311;color:#d1d5db;font:16px/1.5 "DM Sans",sans-serif}
+header{max-width:1500px;margin:0 auto;padding:36px 28px 10px}
+h1{margin:0 0 6px;font:400 42px/1.1 "Instrument Serif",serif;color:#fff}
+header p{margin:0;max-width:760px}
+.bar{position:sticky;top:0;z-index:2;background:rgba(16,19,17,.94);border-bottom:1px solid #2a302b}
+.bar div{max-width:1500px;margin:0 auto;padding:12px 28px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar b{font-weight:500;color:#9ca3af;margin:0 4px 0 12px}
+.bar b:first-child{margin-left:0}
+button,label.chip{font:inherit;cursor:pointer;padding:6px 14px;border:1px solid #2f3630;border-radius:999px;background:#171b18;color:#f4f2ec}
+button[aria-pressed=true]{border-color:#c9d6a3;background:#222a20}
+input[type=file]{display:none}
+main{max-width:1500px;margin:0 auto;padding:22px 28px 80px;display:grid;grid-template-columns:repeat(var(--cols,auto-fill),minmax(420px,1fr));gap:22px}
+figure{margin:0;background:#171b18;border:1px solid #2a302b;border-radius:10px;overflow:hidden}
+.f{position:relative;aspect-ratio:16/9;overflow:hidden}
+.v .f{aspect-ratio:9/16}
+.f canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+figcaption{padding:12px 16px;display:flex;justify-content:space-between;gap:12px}
+figcaption span{color:#9ca3af}
+code{font:14px "JetBrains Mono",monospace;color:#9ca3af}
+</style>
+</head>
+<body>
+<header>
+  <h1>Living backgrounds</h1>
+  <p>Every scene in <code>living-backgrounds.js</code>, at full strength, for building and judging scenes. The Motion Library uses the same file. Choose an image to see any picture as a living background.</p>
+</header>
+<div class="bar"><div id="bar"></div></div>
+<main id="grid"></main>
+<script src="living-backgrounds.js"></script>
+<script>
+(function(){
+'use strict';
+/* test colour sets: dark, paper, deep blue, forest. Add your style's three colours (background, ink, accent) to see it */
+var PAL=[
+ ['dark','Dark','#0c0c10','#f2f2f5','#8fa8ff'],
+ ['paper','Paper','#f3eee4','#1d1b18','#c8452c'],
+ ['blue','Deep blue','#0a1530','#eef2ff','#ffc857'],
+ ['forest','Forest','#0b1d17','#f4f1e8','#f5c542']
+];
+var st={pal:'paper',mode:'ascii',size:'wide',cell:7,layer:'none'};
+/* the address can set any of these, and cols: ?pal=dark&mode=halftone&cell=9&size=vertical&cols=2&only=lake,sea */
+location.search.replace(/[?&](\w+)=([^&]*)/g,function(m,k,v){st[k]=decodeURIComponent(v);});
+if(st.cols){document.documentElement.style.setProperty('--cols',st.cols);}
+var bar=document.getElementById('bar'),grid=document.getElementById('grid'),live=[];
+function group(label,list,key,after){
+  var b=document.createElement('b');b.textContent=label;bar.appendChild(b);
+  list.forEach(function(x){
+    var btn=document.createElement('button');btn.type='button';btn.textContent=x[1];btn.dataset.k=key;btn.dataset.v=x[0];
+    btn.addEventListener('click',function(){st[key]=x[0];paint();(after||apply)();});
+    bar.appendChild(btn);
+  });
+}
+group('Colours',PAL.map(function(p){return [p[0],p[1]];}),'pal');
+group('Screen',LivingBG.MODES,'mode');
+group('Size',[['wide','16:9'],['vertical','9:16']],'size',build);
+group('Cell',[[5,'5 px'],[7,'7 px'],[9,'9 px'],[12,'12 px']],'cell');
+var lab=document.createElement('label');lab.className='chip';lab.innerHTML='Choose an image<input type="file" accept="image/*">';bar.appendChild(lab);
+group('Image layer',LivingBG.LAYERS,'layer');
+function paint(){bar.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(st[b.dataset.k])===String(b.dataset.v));});}
+function opts(){
+  var p=PAL.filter(function(x){return x[0]===st.pal;})[0],W=st.size==='wide'?1280:720,H=st.size==='wide'?720:1280;
+  return {W:W,H:H,mode:st.mode,cell:+st.cell,strength:1,bg:p[2],ink:p[3],acc:p[4],layer:st.layer};
+}
+function apply(){var o=opts();live.forEach(function(r){r.set(o);});document.querySelectorAll('.f').forEach(function(f){f.style.background=o.bg;});}
+function tile(id,name,desc,i){
+  var fig=document.createElement('figure');
+  fig.innerHTML='<div class="f"><canvas></canvas></div><figcaption><strong>'+name+'</strong><span>'+desc+'</span></figcaption>';
+  grid.appendChild(fig);
+  var o=opts();o.scene=id;o.offset=i*7.3;o.q=Math.min(2,(window.devicePixelRatio||1)*fig.clientWidth/o.W)>=1.5?2:1;
+  var r=LivingBG.create(fig.querySelector('canvas'),o);
+  if(r){r.fig=fig;live.push(r);}
+}
+function build(){
+  live=[];grid.innerHTML='';grid.classList.toggle('v',st.size==='vertical');
+  var only=st.only?String(st.only).split(','):null;
+  LivingBG.SCENES.forEach(function(s,i){if(!only||only.indexOf(s.id)>=0){tile(s.id,s.name,s.desc+' \u00b7 '+s.id,i);}});
+  if(LivingBG.hasImage('user')){tile('user','Your image','any picture \u00b7 user',0);}
+  apply();
+}
+lab.querySelector('input').addEventListener('change',function(e){
+  var f=e.target.files[0];if(!f){return;}
+  var rd=new FileReader();
+  rd.onload=function(){LivingBG.setImage('user',rd.result,function(ok){if(ok){build();window.scrollTo(0,document.body.scrollHeight);}});};
+  rd.readAsDataURL(f);
+});
+if(!LivingBG.supported()){grid.textContent='This browser has no WebGL, so living backgrounds cannot draw here.';return;}
+paint();build();
+var last=0;
+(function loop(now){
+  requestAnimationFrame(loop);
+  if(now-last<66||document.hidden){return;}
+  last=now;
+  var vh=window.innerHeight;
+  live.forEach(function(r){var b=r.fig.getBoundingClientRect();if(b.bottom>0&&b.top<vh){r.draw(now/1000);}});
+})(0);
+})();
+</script>
+</body>
+</html>

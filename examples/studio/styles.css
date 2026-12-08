@@ -1,0 +1,16 @@
+/* Your styles. One block per style in studio/studio.js, named by its id. docs/ADD-A-STYLE.md lists every
+   variable and where to find each value on your own site. Fonts other than the page's own load here: */
+/* @import url("https://fonts.googleapis.com/css2?family=Your+Font:wght@400;700&display=swap"); */
+
+.stage[data-style=my-brand]{
+  --bg:#0b1d17;          /* the background: a colour or a gradient */
+  --bgc:#0b1d17;         /* the background as one plain colour */
+  --ink:#f4f1e8;         /* headline text */
+  --ink2:#d9d4c5;        /* body text */
+  --mut:#9fb3a8;         /* labels and quiet text */
+  --acc:#f5c542;         /* the accent: highlighted words, bars, buttons */
+  --acc-ink:#0b1d17;     /* text that sits on the accent */
+  --f-d:"Space Grotesk",sans-serif;   /* headline font */
+  --f-b:"DM Sans",sans-serif;         /* body font */
+  --w-d:700;             /* headline weight */
+}

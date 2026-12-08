@@ -107,7 +107,7 @@ Build twelve templates in `studio/clips.js` and `studio/clips.css`, following `d
 
 - Start from the three moments in `brand.md`: at least one template for each.
 - Fill the rest with twelve different kinds of moment, so they see range: an opener, a section card, a number, a short list, a comparison, a quote, a statement with one highlighted phrase, a moment from a phone or a screen, a call to action, and, if they film themselves, one footage layout. Twelve templates should cover twelve kinds of moment.
-- Write the example text about their subject, so they picture their own videos. A pottery teacher sees "Wedge the clay for two minutes", where a placeholder like "Example headline" would show nothing.
+- Write the example text about their subject, so they picture their own videos. A breathwork coach sees "Breathe out longer than you breathe in", where a placeholder like "Example headline" would show nothing.
 - Each template does one job. Use motion to make the point land (a bar grows, a number counts, a line strikes through the old price). Labels above a headline earn their place only when they add information the headline lacks.
 - Give each template 9:16 markup when the layout must change (rows usually become columns).
 - Run `node bin/check.mjs` until it passes in both sizes and all three styles. If they film themselves, also run `node bin/check.mjs --cam all`, which repeats it with the talking head in every placement.

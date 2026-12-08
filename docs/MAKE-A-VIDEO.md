@@ -22,9 +22,9 @@ A scene that only repeats the caption adds little. Put templates where the viewe
 Write the plan as a table first and show it to the person:
 
 ```
-0:00  "Most people quit pottery in the first month"   number-card: "1 month"
-0:05  "Here's what fixed it for me"                    opener
-0:09  "Three things: wedge, center, slow down"         three-steps
+0:00  "Ten minutes a day is all it takes"              stat-card: "10 minutes"
+0:05  "Here's why just relax fails"                    open-title
+0:09  "Drop your shoulders, two sighs, then speak"     three-steps
 ```
 
 ## 2. Write plan.json
@@ -33,20 +33,20 @@ Put it in `studio/videos/<name>/plan.json`. Paths inside it are relative to the 
 
 ```json
 {
- "title": "Pottery tips",
+ "title": "Breath tips",
  "size": "vertical",
- "style": "acme",
+ "style": "breath-sand",
  "duration": 24.5,
  "fps": 30,
  "talkingHead": {"video": "../../footage/take-3.mp4", "place": "blend", "from": 0},
  "background": {"scene": "lake", "mode": "ascii", "strength": 0.6},
  "scenes": [
-  {"start": 0, "template": "number-card", "text": {"Beginners": "Beginners who quit", ">12<": ">1<", "data-to=\"12\"": "data-to=\"1\""}},
-  {"start": 5, "template": "opener", "text": {"Wedge the clay": "What <span class=\"hl\">fixed it</span>"}},
+  {"start": 0, "template": "stat-card", "text": {">5<": ">10<", "data-to=\"5\"": "data-to=\"10\"", ">days<": ">minutes<", "Ten minutes a day. The free breath challenge starts Monday.": "A day is all it takes to start."}},
+  {"start": 5, "template": "open-title", "text": {"Breathe out longer <span class=\"hl\">than you breathe in</span>": "Why <span class=\"hl\">just relax</span> fails"}},
   {"start": 9, "html": "<div class=\"c c-mine\">...any markup of your own...</div>"}
  ],
  "captions": [
-  {"start": 0.2, "end": 2.8, "text": "Most people quit pottery"}
+  {"start": 0.2, "end": 2.8, "text": "Ten minutes a day is all it takes"}
  ]
 }
 ```
@@ -66,8 +66,8 @@ To see a template's exact words before swapping them, run `node bin/templates.mj
 ## 3. Build and look
 
 ```
-node video/build.mjs studio/videos/pottery-tips/plan.json
-cd studio/videos/pottery-tips
+node video/build.mjs studio/videos/breath-tips/plan.json
+cd studio/videos/breath-tips
 npx --yes hyperframes@0.9.79 snapshot . --at 2.5,7,11.5
 ```
 
@@ -84,7 +84,7 @@ npx --yes hyperframes@0.9.79 render --output renders/picture.mp4
 The picture has no sound. With a talking head, add its sound (the build prints this line with the right paths):
 
 ```
-ffmpeg -i renders/picture.mp4 -ss 0 -i assets/take-3.mp4 -map 0:v -map 1:a -c:v copy -c:a aac -shortest pottery-tips.mp4
+ffmpeg -i renders/picture.mp4 -ss 0 -i assets/take-3.mp4 -map 0:v -map 1:a -c:v copy -c:a aac -shortest breath-tips.mp4
 ```
 
 ffmpeg is free at [ffmpeg.org](https://ffmpeg.org). A voice-over recorded separately works the same way: give its file in place of the clip.

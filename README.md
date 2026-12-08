@@ -9,8 +9,8 @@ Motion Library helps you build your own bank of motion graphic templates for you
 
 It ships the workshop, and your AI agent builds the templates with you. After a short interview it builds your first twelve in your colours and fonts. You mark each one Keep or Cut and write what to change, and it builds the next round from what you said. Round by round, you end up with a bank of 100 that look like you, and a first video made from them.
 
-<p align="center"><img src="assets/preview.png" alt="The Motion Library page after round 1 for a sample pottery teacher: three clay-coloured styles in the sidebar and templates titled Center the clay before anything else and 02 Pulling the walls" width="100%"></p>
-<p align="center"><sub>Round 1 for a sample person, a pottery teacher. Yours starts from your own answers and your own site.</sub></p>
+<p align="center"><img src="assets/preview.png" alt="The Motion Library page after round 1 for a sample breathwork coach: three sand, teal and sage styles in the sidebar and templates titled Breathe out longer than you breathe in and 02 The physiological sigh" width="100%"></p>
+<p align="center"><sub>Round 1 for a made-up sample person, Maya Okafor, a breathwork coach. Yours starts from your own answers and your own site.</sub></p>
 
 | If you are | Start with |
 |---|---|
